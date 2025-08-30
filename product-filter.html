@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Filters</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="control">
+        <div class="btn-group">
+            <button class="btn btn-clicked" data-filter="all">All</button>
+            <button class="btn" data-filter="pizza">Pizza</button>
+            <button class="btn" data-filter="cake">Cake</button>
+            <button class="btn" data-filter="icecream">Ice Cream</button>
+        </div>
+        <input type="text" id="search" placeholder="Search food">
+    </div>
+
+    <div class="container">
+        <div class="box" data-item="cake"><img src="./images/cake1.jpeg" alt="1"></div>
+        <div class="box" data-item="icecream"><img src="./images/ice1.jpg" alt="1"></div>
+        <div class="box" data-item="pizza"><img src="./images/pizza1.jpeg" alt="1"></div>
+        <div class="box" data-item="cake"><img src="./images/cake2.jpeg" alt="1"></div>
+        <div class="box" data-item="icecream"><img src="./images/ice2.jpeg" alt="1"></div>
+        <div class="box" data-item="pizza"><img src="./images/pizza2.jpeg" alt="1"></div>
+        <div class="box" data-item="cake"><img src="./images/cake3.jpeg" alt="1"></div>
+        <div class="box" data-item="icecream"><img src="./images/ice3.jpeg" alt="1"></div>
+        <div class="box" data-item="cake"><img src="./images/cake4.jpeg" alt="1"></div>
+        <div class="box" data-item="icecream"><img src="./images/ice4.jpeg" alt="1"></div>
+        <div class="box" data-item="pizza"><img src="./images/pizza4.jpeg" alt="1"></div>
+        <div class="box" data-item="pizza"><img src="./images/pizza3.jpeg" alt="1"></div>
+    </div>
+
+    <script>
+        //selecting all buttons, all box itmeans that images and search box
+
+        //e==passing event in funfction parameters
+        //target==target the values the use type in search box
+        //value==extracts the particular value that typed in search box
+        //toUpperCase()===converts the typed letter only into lowercase even incase we use uppercase also it converts
+        //trim()==it avoids the unwanted spaces from front and back side 
+
+
+        //when we console boxes, we have 12 box image and there we have dataset inside that item 
+
+        //select the buttons and add click event function
+        //if i click one button means btn-clicked event should pass
+        //preventDefault is used to do its default activity alone while loading the page
+        //setActiveBtn function is created to active the selected button alone
+        //In setActiveBtn () select all the buttons and add and remove btn clicked
+        //Since it shld filter from all box, we are using button[0]
+
+
+        //search items by searchbox
+        const buttons = document.querySelectorAll('.btn');
+        const boxes = document.querySelectorAll('.box');
+        const searchBox = document.querySelector('#search');
+
+        searchBox.addEventListener("keyup",(e)=>{
+            searchText=e.target.value.trim().toLowerCase();
+            boxes.forEach((box)=>{
+                const data = box.dataset.item;
+                if (data.includes(searchText)) {
+                    box.style.display="block";
+                } else {
+                    box.style.display="none"
+                }   
+            })
+            buttons.forEach((button)=>{
+                button.classList.remove("btn-clicked")
+            });
+            buttons[0].classList.add('btn-clicked')
+        });
+        buttons.forEach((button)=>{
+            button.addEventListener("click",(e)=>{
+                e.preventDefault();
+                setActiveBtn(e);
+                const btnfilter = e.target.dataset.filter;
+                boxes.forEach((box)=>{
+                    if (btnfilter=='all') {
+                        box.style.display="block";
+                    } else {
+                        const boxfilter =box.dataset.item;
+                        if (btnfilter==boxfilter) {
+                            box.style.display="block";
+                        }else{
+                            box.style.display="none";
+                        }
+                    }
+                })
+            })
+        })
+
+        function setActiveBtn(e) {
+            buttons.forEach((button)=>{
+                button.classList.remove("btn-clicked")
+            });
+            e.target.classList.add("btn-clicked");
+        }
+
+      
+        
+        
+    </script>
+</body>
+</html>
